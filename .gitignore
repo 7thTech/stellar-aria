@@ -1,0 +1,6 @@
+node_modules/
+checks/
+debug.log
+.vercel/
+dist/
+

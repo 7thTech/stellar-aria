@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/shippori-mincho": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test game.test.js",
+    "start": "node server.mjs"
+  }
+}

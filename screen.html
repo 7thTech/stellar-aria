@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050e30">
+<title>星環のアリア ─ Stellar Aria</title>
+<style>/*css*/</style>
+</head>
+<body>
+<main id="home">
+  <div id="art"></div><div id="dust"></div>
+  <div id="best">
+    <svg viewBox="0 0 24 24"><path d="M6 4h12v4q0 7-6 8-6-1-6-8ZM6 6H2q0 6 6 6m10-6h4q0 6-6 6M12 16v3m-4 2h8m-6-1h4"/></svg>
+    <div>High Score<b id="record">00000000</b></div>
+  </div>
+  <div id="tools">
+    <button class="round" id="sound" aria-label="効果音" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="off" d="m16 9 6 6m0-6-6 6"/></svg>
+    </button>
+    <button class="round" id="full" aria-label="全画面表示">
+      <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+    </button>
+  </div>
+  <section class="menu">
+    <header>
+      <svg class="crest" viewBox="0 0 360 90" aria-hidden="true">
+        <defs>
+          <linearGradient id="gold"><stop stop-color="#bd8240"/><stop offset=".48" stop-color="#fff4bd"/><stop offset="1" stop-color="#ebaa57"/></linearGradient>
+          <path id="wing" d="M48 58 142 56 152 58 142 60ZM110 52 114 48 118 52 114 56ZM125 50l18 1-7 2Z"/>
+        </defs>
+        <g fill="url(#gold)"><use href="#wing"/><use href="#wing" transform="translate(360) scale(-1 1)"/>
+        <path d="m180 1 5 35 15-10-11 16 25 5-25 4 10 16-15-11-4 32-5-32-15 11 11-16-25-4 25-5-11-16 15 10Z"/></g>
+        <path fill="#213469" d="M180 25 184 43 197 47 184 50 180 66 176 50 163 47 176 43Z"/>
+        <path fill="#e8ffff" d="M180 35 182 45 190 47 182 49 180 58 178 49 170 47 178 45Z"/>
+        <g fill="none" stroke="#ffe2a1" stroke-width=".8"><circle cx="180" cy="47" r="27"/><path d="M147 57a34 34 0 0 1 66 0M150 62q30 37 60 0"/><ellipse cx="180" cy="47" rx="60" ry="13" transform="rotate(-19 180 47)"/></g>
+      </svg>
+      <h1>星環<small>の</small>アリア</h1>
+      <div class="sub"><i></i>Stellar Aria<i></i></div>
+    </header>
+    <div class="label">難易度</div>
+    <div id="levels" role="group" aria-label="難易度">
+      <button>Easy</button><button aria-pressed="true">Normal</button><button>Hard</button><button>Lunatic</button>
+    </div>
+    <button class="primary" id="start"><span>ゲームスタート</span></button>
+    <button id="how"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>遊び方</button>
+  </section>
+</main>
+<div id="play" hidden>
+  <canvas id="field"></canvas>
+  <div id="hud">
+    <div id="info"><section><label id="rank"></label><b id="score"></b></section>
+    <section class="middle"><div id="phase"></div><div id="bar"><div></div></div></section>
+    <section><label>Life</label><b id="life"></b></section>
+    <button class="round" id="pause" aria-label="一時停止"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12M16 6v12"/></svg></button></div>
+    <div id="announce"></div>
+    <div id="graze"></div>
+  </div>
+</div>
+<dialog id="guide">
+  <h2>遊び方</h2>
+  <p>星の守護者を追い、縦スクロール、横スクロール、奥行きのある3D空間を飛び抜けよう。</p>
+  <h3>移動と攻撃</h3>
+  <p>画面のどこでもドラッグで移動。自動で敵を狙って攻撃します。PCでは矢印キーかWASDでも操作できます。</p>
+  <h3>弾の避け方</h3>
+  <p>自機中央の白い点だけが当たり判定です。敵弾をかすめると加点。3Dでは手前で大きく光った弾を避けましょう。</p>
+  <h3>クリア条件</h3>
+  <p>ライフが尽きる前に3つの形態を撃破。各形態を倒すとライフが1つ回復します。</p>
+  <button class="primary" id="close"><span>閉じる</span></button>
+</dialog>
+<dialog id="panel">
+  <div id="summary"></div><h2 id="result"></h2>
+  <p id="points"></p>
+  <button id="again" class="primary"><span></span></button>
+  <button id="back">タイトルへ戻る</button>
+</dialog>
+<dialog id="error">3D描画を開始できませんでした。WebGL 2が使えるブラウザで開いてください。<button id="dismiss">閉じる</button></dialog>
+<script>/*js*/</script>
+</body>
+</html>
